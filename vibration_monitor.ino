@@ -39,7 +39,7 @@ void setup() {
   pinMode(motorPWM, OUTPUT);
   pinMode(motorDIR, OUTPUT);
   
-  // Start the motor at medium speed (150 out of 255)
+  // Start the motor at full speed (255 out of 255)
   digitalWrite(motorDIR, LOW);
   analogWrite(motorPWM, 255); 
   

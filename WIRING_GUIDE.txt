@@ -1,1 +1,24 @@
+WIRING GUIDE - Motor Vibration Monitor
 
+MPU6050 accelerometer (I2C address 0x68)
+  SDA  -> Nano A4
+  SCL  -> Nano A5
+  GND  -> GND
+  VCC  -> check the voltage marked for your board
+
+1602 LCD with I2C (address 0x27)
+  SDA  -> Nano A4 (shared)
+  SCL  -> Nano A5 (shared)
+  GND  -> GND
+  VCC  -> Nano 5V pin directly, not through the breadboard rail
+
+L9110S motor driver, channel A
+  Two channel A inputs -> Nano D5 (speed) and D6 (direction)
+  OA1, OA2             -> motor terminals
+  GND                  -> GND, shared with the Nano
+
+Notes
+  - Use channel A. The code does not drive channel B.
+  - All grounds must be connected together.
+  - Solder the MPU6050 header pins. Loose pins give wrong or missing readings.
+  - Do not hold the motor shaft still. A stalled motor can restart the Nano.
